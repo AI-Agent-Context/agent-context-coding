@@ -6,9 +6,9 @@ Install the shared Core context, coding context, and coding skills into the curr
 
 Run from the root of the project where you want the files:
 
-    npx @ai-agent-context/agent-context-coding
+    npx --package="git+https://github.com/AI-Agent-Context/agent-context-coding.git#main" -- agent-context-coding
 
-npm installs Core as a dependency, so you do not need to install Core separately. The command copies:
+The command downloads Coding and its Core dependency from GitHub. Use `npx.cmd` in PowerShell if script execution is disabled. The command copies:
 
 - `GLOBAL_WORKING_CONTEXT.md` from Core into the project root.
 - `CODING_CONTEXT.md` into the project root.
@@ -43,7 +43,7 @@ At the start of each session, load or attach `GLOBAL_WORKING_CONTEXT.md`. For so
 
 To put skills under `skills/` instead of `.agents/skills/`, run:
 
-    npx @ai-agent-context/agent-context-coding --target portable
+    npx --package="git+https://github.com/AI-Agent-Context/agent-context-coding.git#main" -- agent-context-coding --target portable
 
 The context files remain in the project root.
 
@@ -53,9 +53,9 @@ The installer never overwrites project files or skill directories. It reuses `GL
 
 ## Install only Core
 
-To copy only the shared Global Working Context, run:
+To install the shared Global Working Context as user-level instructions, run:
 
-    npx @ai-agent-context/agent-context-core
+    npx --package="git+https://github.com/AI-Agent-Context/agent-context-core.git#main" -- agent-context-core
 
 This does not install `CODING_CONTEXT.md` or coding skills.
 
