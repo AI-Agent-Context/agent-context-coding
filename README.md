@@ -8,13 +8,14 @@ Run from the root of the project where you want the files:
 
     npx --package="git+https://github.com/AI-Agent-Context/agent-context-coding.git#main" -- agent-context-coding
 
-The command downloads Coding and its Core dependency from GitHub. Use `npx.cmd` in PowerShell if script execution is disabled. The command copies:
+The command downloads Coding and its Core dependency from GitHub. Use `npx.cmd` in PowerShell if script execution is disabled. After preflighting Coding destinations, the installer runs Core's `--project` installer, then rechecks Coding destinations before copying Coding files. Core installs its Global context, modules, bundled skills and skill-check scripts, and initializes missing shared profile files under the current user's `~/.agents/profile/`. Core does not configure the agent host to load the project context.
 
-- `GLOBAL_WORKING_CONTEXT.md` from Core into the project root.
+The Coding installer then copies:
+
 - `CODING_CONTEXT.md` into the project root.
 - The included skills into `.agents/skills/<skill-name>/`.
 
-Requires Node.js `^18.17.0` or `>=20.5.0`. The installer does not change agent-wide settings or load context automatically.
+Requires Node.js `^18.17.0` or `>=20.5.0`. The Coding installer does not change agent-wide settings or load context automatically. If Core reports differing existing Core files, it lists them and asks `Do you want to continue? [y/N]`; `y` or `yes` confirms, and any other response, Enter, or closed input cancels. If canceled or Core fails, Coding files are not written, though Core may have installed some files before an interruption; inspect the project before retrying.
 
 ## Included skills
 
@@ -41,15 +42,17 @@ At the start of each session, load or attach `GLOBAL_WORKING_CONTEXT.md`. For so
 
 ## Portable skills directory
 
-To put skills under `skills/` instead of `.agents/skills/`, run:
+To put Coding skills under `skills/` instead of `.agents/skills/`, run:
 
     npx --package="git+https://github.com/AI-Agent-Context/agent-context-coding.git#main" -- agent-context-coding --target portable
 
-The context files remain in the project root.
+Only the Coding skill destination changes. Core still runs with `--project` and installs its own files under the standard project paths, including Core skills in `.agents/skills/`. Context files remain in the project root.
 
 ## Existing files
 
-The installer never overwrites project files or skill directories. It reuses `GLOBAL_WORKING_CONTEXT.md` only when the existing file is identical to Core's copy. A different Global Working Context, an existing `CODING_CONTEXT.md`, or a directory already present for one of the included skills stops the installation; resolve the conflict before retrying.
+Coding checks `CODING_CONTEXT.md` and each packaged Coding skill file before starting Core. It reuses identical files and installs missing ones. If a Coding file differs, installation stops before Core runs. Preserve your edits and resolve the conflict before retrying. Unrelated files in existing skill directories are preserved.
+
+Core manages `GLOBAL_WORKING_CONTEXT.md` in the project root, its modules, skills and scripts. It reuses identical files and asks before replacing differing files. Back up any customizations before approving an update. If Core is cancelled or fails, Coding writes no files. After Core succeeds, Coding rechecks its destinations. If a Coding copy fails, Core remains installed. Inspect any reported partial installation before retrying.
 
 ## Install only Core
 
